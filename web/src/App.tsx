@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Composer } from "./composer";
+import { TodoItem } from "./todoitem";
 
 export type Todo = {
   id: string;
@@ -27,15 +28,7 @@ export function App() {
             {isPending && <div className="text-amber-400">Loading...</div>}
             <ul className="px-2 py-6">
               {todos?.map((todo) => (
-                <li className="py-2" key={todo.id}>
-                  <div className="flex items-center gap-2">
-                    <input
-                      className="border-2 border-amber-400 rounded-md p-2"
-                      type="checkbox"
-                    />
-                    {todo.title}
-                  </div>
-                </li>
+                <TodoItem key={todo.id} todo={todo} />
               ))}
             </ul>
             <button

@@ -26,6 +26,17 @@ fastify.post("/api/todos", async (req, res) => {
   res.send(todo);
 });
 
+fastify.post("/api/todos/:id/toggle", async (req, res) => {
+  const id = req.params as { id: string };
+  const todo = todos.find((todo) => todo.id === id.id);
+  if (!todo) {
+    res.status(404).send({ error: "Todo not found" });
+    return;
+  }
+  todo.completed = !todo.completed;
+  res.send(todo);
+});
+
 fastify.listen({ port: 3000 }, (err, address) => {
   if (err) {
     fastify.log.error(err);

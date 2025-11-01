@@ -15,6 +15,7 @@ export const Composer = () => {
       queryClient.invalidateQueries({ queryKey: ["todos"] });
     },
   });
+
   const [title, setTitle] = useState("");
 
   const onSubmit = () => {
