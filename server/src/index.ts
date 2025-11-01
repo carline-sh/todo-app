@@ -12,16 +12,16 @@ const fastify = Fastify({
   logger: true,
 });
 
-fastify.get("/", (req, res) => {
+fastify.get("/api", (req, res) => {
   res.send("Hello World");
 });
 
-fastify.get("/todos", (req, res) => {
+fastify.get("/api/todos", (req, res) => {
   res.send(todos);
 });
 
-fastify.post("/todos", (req, res) => {
-  const todo = req.body as Todo;
+fastify.post("/api/todos", async (req, res) => {
+  const todo = JSON.parse(await req.body as string) as Todo;
   todos.push(todo);
   res.send(todo);
 });
